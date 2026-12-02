@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>letícia lopes</title>
+  <link rel="icon" href="favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Funnel+Display:wght@800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --max-width:1280px;--accent:#ff1493;
+      --bg:#111111;--fg:#ffffff;--fg-muted:#8a8a8a;--border:#2a2a2a;--tile-bg:#242424;
+    }
+    html,body{height:100%;overflow:hidden;}
+    body{
+      font-family:'Almarai',sans-serif;
+      background:var(--bg);color:var(--fg);
+      display:flex;flex-direction:column;
+    }
+
+    /* ── HERO (navbar + apresentação combinados) ── */
+    .hero{flex:0 0 auto;padding:clamp(20px,4.5vh,56px) 48px clamp(16px,3.5vh,48px);}
+    .hero-inner{
+      max-width:var(--max-width);margin:0 auto;
+      display:flex;align-items:stretch;justify-content:space-between;gap:32px;flex-wrap:wrap;
+    }
+
+    /* nome (esquerda) */
+    .hero-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;}
+    .name-box{display:inline-block;position:relative;}
+    .name-box-inner{
+      position:relative;border:1.5px solid var(--border);
+      padding:14px 32px;display:flex;align-items:center;justify-content:center;
+    }
+    .rh{position:absolute;width:9px;height:9px;border:1.5px solid var(--fg-muted);background:var(--bg);z-index:3;pointer-events:none;}
+    .rh.tl{top:-5px;left:-5px;}
+    .rh.tr{top:-5px;right:-5px;}
+    .rh.bl{bottom:-5px;left:-5px;}
+    .rh.br{bottom:-5px;right:-5px;}
+    .rh.ml{left:-5px;top:50%;transform:translateY(-50%);}
+    /* handle direito do nome: sempre rosa, cursor ew-resize */
+    .rh.mr{right:-5px;top:50%;transform:translateY(-50%);cursor:ew-resize;pointer-events:auto;border-color:var(--accent);}
+    .name-display{
+      font-family:'Funnel Display',sans-serif;font-weight:800;
+      font-size:clamp(32px,min(7vw,8vh),96px);line-height:1;color:var(--fg);
+      white-space:nowrap;display:block;
+    }
+    .hero-links{display:flex;gap:18px;}
+    .hero-link{font-size:13px;color:var(--fg-muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);transition:opacity 0.2s,color 0.2s;}
+    .hero-link:hover{opacity:0.7;color:var(--fg);}
+
+    /* foto + texto (direita) */
+    .hero-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:16px;text-align:right;}
+    .hero-sub{font-size:clamp(13px,1.6vh,16px);color:var(--fg-muted);line-height:1.5;max-width:27em;text-wrap:balance;}
+
+    /* ── GRADE DE PROJETOS (fixa, com expansão no hover) ── */
+    .projects{flex:1 1 auto;min-height:0;padding:0;position:relative;overflow:hidden;}
+    .projects-row{
+      display:flex;width:100%;height:100%;
+    }
+
+    .tile{
+      position:relative;display:block;
+      flex:1 1 0%;min-width:0;
+      height:100%;
+      background:var(--tile-bg);overflow:hidden;text-decoration:none;color:inherit;
+      cursor:pointer;
+      transition:flex 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* ao passar o mouse sobre a grade, os cards "descansam" um pouco menores... */
+    .projects-row:hover .tile{flex:0.6 1 0%;}
+    /* ...e o card sob o cursor se expande, espremendo os demais */
+    .projects-row .tile:hover,
+    .projects-row:hover .tile:hover{flex:3 1 0%;}
+
+    .tile-media{position:absolute;inset:0;}
+    .tile-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease;-webkit-user-drag:none;pointer-events:none;}
+    .tile:hover .tile-media img{transform:scale(1.045);}
+
+    .tile-overlay{
+      position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+      padding:22px 26px;
+      background:linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.16) 42%, rgba(0,0,0,0) 68%);
+      opacity:0;transition:opacity 0.3s ease;
+      pointer-events:none;
+    }
+    .tile-name{
+      font-family:'Funnel Display',sans-serif;font-weight:800;font-size:22px;color:#fff;
+      white-space:nowrap;
+    }
+
+    @media (hover:hover){ .tile:hover .tile-overlay{opacity:1;} }
+    @media (hover:none){
+      .tile-overlay{opacity:1;background:linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0) 70%);}
+    }
+
+    /* placeholder tile (no case study page yet) */
+    .tile.placeholder{cursor:default;}
+    .tile.placeholder .tile-name{color:#fff;}
+    [data-theme="dark"] .tile.placeholder .tile-overlay{background:linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.16) 42%, rgba(0,0,0,0) 68%);}
+
+    /* blank placeholder tile (sem imagem, "em breve") */
+    .tile.blank{
+      display:flex;align-items:center;justify-content:center;cursor:default;
+    }
+    .tile.blank:nth-of-type(even){filter:brightness(0.94);}
+    [data-theme="dark"] .tile.blank:nth-of-type(even){filter:brightness(1.18);}
+    .blank-label{
+      font-family:'Funnel Display',sans-serif;font-weight:800;font-size:14px;
+      text-transform:uppercase;letter-spacing:0.05em;color:var(--fg-muted);
+      opacity:0.6;
+    }
+
+    /* ── SOBRE MIM (ícone estilo desktop) ── */
+    .nav-sobre{
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      text-decoration:none;color:var(--fg);
+    }
+    .sobre-icon{
+      width:56px;height:56px;border-radius:8px;overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:0 2px 6px rgba(0,0,0,0.35);
+      transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .sobre-icon img{width:100%;height:100%;object-fit:cover;display:block;}
+    .nav-sobre:hover .sobre-icon{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.4);}
+    .sobre-filename{
+      font-family:'Funnel Display',sans-serif;font-weight:800;font-size:11px;
+      color:var(--fg-muted);letter-spacing:0.01em;white-space:nowrap;
+    }
+
+    /* ícone sobre-mim draggável */
+    .nav-sobre.dragging{pointer-events:none;}
+    .nav-sobre-float{
+      position:fixed;z-index:999;pointer-events:auto;cursor:grab;
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      text-decoration:none;color:var(--fg);
+    }
+    .nav-sobre-float.grabbing{cursor:grabbing;}
+    .nav-sobre-float .sobre-icon{transform:scale(1.08);box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+
+    @media (max-width:768px){
+      .hero-inner{justify-content:center;text-align:center;}
+      .hero-left,.hero-right{align-items:center;text-align:center;}
+
+      /* em telas pequenas não há hover real: a grade fixa de 6 viraria ilegível,
+         então ela passa a rolar horizontalmente e a expansão no hover é desativada */
+      .projects-row{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+      .tile,
+      .projects-row:hover .tile,
+      .projects-row .tile:hover,
+      .projects-row:hover .tile:hover{
+        flex:0 0 72vw;scroll-snap-align:start;
+      }
+      .tile-overlay{opacity:1;}
+    }
+  
+    .cta{display:none;}
+    .cta-link{
+      font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;
+      color:var(--fg);text-decoration:none;
+      border:1.5px solid var(--fg);padding:14px 28px;display:inline-block;
+      transition:background 0.2s,color 0.2s;
+    }
+    .cta-link:hover{background:var(--fg);color:var(--bg);}
+    /* ===== AJUSTES MOBILE (até 768px) ===== */
+    @media (max-width:768px){
+      html,body{height:auto;overflow:auto;}
+      .hero{padding:10px 20px 32px;}
+      .hero-inner{
+        display:flex;flex-direction:column;align-items:stretch;gap:18px;
+        text-align:center;max-width:none;
+      }
+      .hero-left,.hero-right{display:contents;}
+      .nav-sobre{order:0;align-self:flex-end;flex-direction:row;align-items:center;gap:8px;}
+      .nav-sobre .sobre-icon{width:18px;height:18px;border-radius:4px;flex:0 0 auto;}
+      .name-box{order:1;width:100%;}
+      .name-box-inner{width:100%;padding:12px 16px;justify-content:flex-start;}
+      .name-display{font-size:clamp(40px,13vw,72px);text-align:left;}
+      .hero-sub{order:2;max-width:none;font-size:14px;text-align:center;}
+      .hero-links{order:3;flex-wrap:wrap;justify-content:center;gap:10px 16px;}
+
+      .cta{display:block;text-align:center;padding:8px 20px 48px;}
+      /* ordem dos projetos no celular */
+      .tile[href="projetos/bxsummit.html"]{order:1;}
+      .tile[href="projetos/fhemig.html"]{order:2;}
+      .tile[href="projetos/site_bxsummit.html"]{order:3;}
+      .tile[href="projetos/zenite.html"]{order:4;}
+      .tile[href="projetos/sp.html"]{order:5;}
+      .tile[href="projetos/ybira.html"]{order:6;}
+      .tile[href="projetos/anatomica.html"]{order:7;}
+      .projects{flex:none;overflow:visible;padding:0 0 32px;}
+      .projects-row{flex-direction:column;height:auto;overflow:visible;gap:0;scroll-snap-type:none;}
+      .projects-row .tile,
+      .projects-row:hover .tile,
+      .projects-row .tile:hover,
+      .projects-row:hover .tile:hover{
+        flex:0 0 auto;width:100%;height:auto;aspect-ratio:4/3;scroll-snap-align:none;
+      }
+    }
+      /* desktop: o card BX Summit fica aberto enquanto o mouse estiver na grade (e ao carregar a página).
+       Ao sair da grade, todos voltam ao mesmo tamanho. Ao passar sobre outro card, ele abre. */
+    @media (hover:hover) and (min-width:769px){
+      .projects-row.open .tile.is-open{flex:3 1 0%;}
+      .projects-row.open .tile:not(.is-open){flex:0.6 1 0%;}
+      .projects-row.open .tile:not(.is-open):hover{flex:3 1 0%;}
+      .projects-row.open .tile.is-open .tile-overlay{opacity:1;}
+      .projects-row.open .tile:not(.is-open):not(:hover) .tile-overlay{opacity:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-left">
+        <div class="name-box" id="nameBox">
+          <div class="name-box-inner" id="nameBoxInner">
+            <div class="rh tl" data-dir="tl"></div>
+            <div class="rh tr" data-dir="tr"></div>
+            <div class="rh bl" data-dir="bl"></div>
+            <div class="rh br" data-dir="br"></div>
+            <div class="rh ml" data-dir="ml"></div>
+            <div class="rh mr" data-dir="mr"></div>
+            <span class="name-display" id="heroName">letícia lopes</span>
+          </div>
+        </div>
+        <div class="hero-links">
+          <a href="https://www.linkedin.com/in/leticia-lopes-0992aa229/" class="hero-link" target="_blank">LinkedIn ↗</a>
+          <a href="https://www.behance.net/letciamariamatos" class="hero-link" target="_blank">Behance ↗</a>
+          <a href="mailto:leticia02acdm@gmail.com" class="hero-link" target="_blank">leticia02acdm@gmail.com ↗</a>
+          <a href="https://wa.link/nhfdh9" class="hero-link" target="_blank">11 95862-9378 ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <a href="sobre.html" class="nav-sobre">
+          <div class="sobre-icon"><img src="imagens/foto-leticia.jpg" alt="Sobre mim"/></div>
+          <span class="sobre-filename">sobre-mim.jpeg</span>
+        </a>
+        <p class="hero-sub">Designer de identidade e comunicação, com experiência em eventos, campanhas e sites. Designer em São Paulo — SP.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="projects">
+    <div class="projects-row open" id="projectsRow">
+
+            <a href="projetos/zenite.html" class="tile">
+        <div class="tile-media"><img src="imagens/zenite-thumb.webp" alt="Zênite" draggable="false"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">Zênite</div>
+        </div>
+      </a>
+
+      <a href="projetos/site_bxsummit.html" class="tile">
+        <div class="tile-media"><img src="imagens/site_bxsummit-thumb.png" alt="Site BX Summit 2027" draggable="false"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">Site BX Summit 2027</div>
+        </div>
+      </a>
+
+      <a href="projetos/sp.html" class="tile">
+        <div class="tile-media"><img src="imagens/sp-thumb.jpg" alt="SP" draggable="false"/></div>
+        <div class="tile-overlay">
+         <div class="tile-name">SP</div>
+       </div>
+      </a>
+
+      <a href="projetos/bxsummit.html" class="tile is-open">
+        <div class="tile-media"><img src="imagens/bxsummit-thumb.webp" alt="BX Summit" draggable="false"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">BX Summit</div>
+        </div>
+      </a>
+
+      <a href="projetos/fhemig.html" class="tile">
+        <div class="tile-media"><img src="imagens/fhemig-thumb.jpg" alt="Pesquisa de Clima FHEMIG" draggable="false" onerror="this.onerror=null;this.src='imagens/fhemig-hero.png'"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">Pesquisa de Clima FHEMIG</div>
+        </div>
+      </a>
+
+      <a href="projetos/anatomica.html" class="tile">
+        <div class="tile-media"><img src="imagens/anatomica-thumb.webp" alt="Anatômica" draggable="false"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">Anatômica</div>
+        </div>
+      </a>
+
+      <a href="projetos/ybira.html" class="tile">
+        <div class="tile-media"><img src="imagens/ybira-thumb.webp" alt="Ybirá, Lendas da Floresta" draggable="false"/></div>
+        <div class="tile-overlay">
+          <div class="tile-name">Ybirá, Lendas da Floresta</div>
+       </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <a href="sobre.html" class="cta-link">Conheça um pouco mais sobre mim →</a>
+  </section>
+
+  <script>
+  // ── EASTER EGG 2: handle direito do nome — aumenta letter-spacing ──
+  (function () {
+    var inner  = document.getElementById('nameBoxInner');
+    var name   = document.getElementById('heroName');
+    var handle = inner ? inner.querySelector('.rh.mr') : null;
+    if (!inner || !name || !handle) return;
+
+    var MIN_LS = 0;      // em (0 = normal)
+    var MAX_LS = 0.35;   // em
+    var dragging = false;
+    var startX, startLS;
+
+    handle.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      startX  = e.clientX;
+      startLS = parseFloat(name.style.letterSpacing) || 0;
+      handle.setPointerCapture(e.pointerId);
+      handle.classList.add('active');
+    });
+
+    handle.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var delta = e.clientX - startX;
+      // 300px de arraste = MAX_LS em
+      var newLS = Math.min(MAX_LS, Math.max(MIN_LS, startLS + delta * (MAX_LS / 300)));
+      name.style.letterSpacing = newLS + 'em';
+      // box acompanha a largura real do texto
+      inner.style.width = 'max-content';
+    });
+
+    handle.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove('active');
+      handle.releasePointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointercancel', function () {
+      dragging = false;
+      handle.classList.remove('active');
+    });
+  })();
+
+  // ── EASTER EGG 3: ícone sobre-mim — arraste livre pela tela ──
+  (function () {
+    var anchor = document.querySelector('.nav-sobre');
+    if (!anchor) return;
+
+    var THRESHOLD = 6;
+    var active    = false;   // pointerdown em progresso
+    var moved     = false;   // passou do threshold
+    var startX, startY;
+    var anchorOffX, anchorOffY; // offset cursor→canto do ícone no momento do click
+    var ghost = null;           // elemento flutuante
+
+    anchor.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.stopPropagation(); // evita que o carrossel capte este evento
+      active = true;
+      moved  = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      var rect = anchor.getBoundingClientRect();
+      // offset do cursor em relação ao canto superior-esquerdo do ícone
+      anchorOffX = e.clientX - rect.left;
+      anchorOffY = e.clientY - rect.top;
+      anchor.setPointerCapture(e.pointerId);
+    }, { capture: true });
+
+    anchor.addEventListener('pointermove', function (e) {
+      if (!active) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+
+      if (!moved && (Math.abs(dx) > THRESHOLD || Math.abs(dy) > THRESHOLD)) {
+        moved = true;
+        // cria ghost na posição exata do ícone original
+        var rect = anchor.getBoundingClientRect();
+        ghost = anchor.cloneNode(true);
+        ghost.className = 'nav-sobre-float grabbing';
+        ghost.style.left   = rect.left + 'px';
+        ghost.style.top    = rect.top  + 'px';
+        document.body.appendChild(ghost);
+      }
+
+      if (moved && ghost) {
+        // ghost segue o cursor mantendo o offset do clique inicial
+        ghost.style.left = (e.clientX - anchorOffX) + 'px';
+        ghost.style.top  = (e.clientY - anchorOffY) + 'px';
+        e.preventDefault();
+      }
+    });
+
+    anchor.addEventListener('pointerup', function (e) {
+      if (!active) return;
+      active = false;
+      anchor.releasePointerCapture(e.pointerId);
+
+      if (!moved) {
+        // clique simples — navega
+        window.location.href = 'sobre.html';
+      } else if (ghost) {
+        // solta onde parou; vira um ícone independente e arrastável
+        ghost.classList.remove('grabbing');
+        makeDraggable(ghost);
+        ghost = null;
+      }
+    });
+
+    anchor.addEventListener('pointercancel', function () {
+      active = false;
+      if (ghost) { ghost.remove(); ghost = null; }
+    });
+
+    // evita que o <a> navegue num drag
+    anchor.addEventListener('click', function (e) {
+      if (moved) e.preventDefault();
+    });
+
+    function makeDraggable(el) {
+      var fd = false, fm = false, ex0, ey0, ox, oy;
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        fd = true; fm = false;
+        ex0 = e.clientX; ey0 = e.clientY;
+        ox = parseFloat(el.style.left) || 0;
+        oy = parseFloat(el.style.top)  || 0;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('grabbing');
+        e.stopPropagation();
+        e.preventDefault();
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!fd) return;
+        var dx = e.clientX - ex0, dy = e.clientY - ey0;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) fm = true;
+        el.style.left = (ox + dx) + 'px';
+        el.style.top  = (oy + dy) + 'px';
+      });
+      el.addEventListener('pointerup', function (e) {
+        if (!fd) return;
+        fd = false;
+        el.classList.remove('grabbing');
+        el.releasePointerCapture(e.pointerId);
+        if (!fm) window.location.href = 'sobre.html';
+      });
+      el.addEventListener('pointercancel', function () { fd = false; el.classList.remove('grabbing'); });
+      el.addEventListener('click', function (e) { if (fm) e.preventDefault(); });
+    }
+  })();
+  </script>
+  <script>
+  // o card BX Summit abre ao carregar e enquanto o mouse estiver na grade
+  (function () {
+    var row = document.getElementById('projectsRow');
+    if (!row) return;
+    row.addEventListener('mouseenter', function () { row.classList.add('open'); });
+    row.addEventListener('mouseleave', function () { row.classList.remove('open'); });
+  })();
+  </script>
+</body>
+</html>

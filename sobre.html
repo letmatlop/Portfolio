@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>letícia lopes</title>
+  <link rel="icon" href="favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Funnel+Display:wght@800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--max-width:1280px;--accent:#ff1493;--bg:#111111;--fg:#ffffff;--fg-muted:#888888;--border:#2a2a2a;--body-text:#cccccc;}
+    body{font-family:'Almarai',sans-serif;background:var(--bg);color:var(--fg);}
+
+    /* NAV — seta esquerda, logo centro, vazio direita */
+    nav{border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;transition:background 0.3s,border-color 0.3s;}
+    .nav-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 48px;}
+    .nav-left{display:flex;align-items:center;}
+    .nav-center{display:flex;justify-content:center;}
+    .nav-right{display:flex;justify-content:flex-end;}
+    .nav-logo{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:16px;color:var(--fg);text-decoration:none;}
+    .back-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--fg);font-size:16px;transition:background 0.2s,color 0.2s;}
+    .back-btn:hover{background:var(--fg);color:var(--bg);}
+
+    main{max-width:var(--max-width);margin:0 auto;padding:80px 48px;}
+
+    /* INTRO: mesma grade das outras seções — coluna vazia + foto e bio lado a lado, alinhados ao conteúdo */
+    .intro-row{display:grid;grid-template-columns:200px 1fr;gap:64px;align-items:start;margin-bottom:64px;}
+    .intro-content{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap;}
+
+    /* FOTO COM RESIZE */
+    .photo-box{position:relative;width:200px;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;border:1.5px solid var(--border);padding:8px;box-sizing:border-box;transition:border-color 0.3s;user-select:none;}
+    /* altura explícita em px (fixada pelo JS no pointerdown) — necessário para object-fit:fill distorcer só largura */
+    .photo-box img{width:100%;display:block;border-radius:6px;}
+    .ph{position:absolute;width:10px;height:10px;border:1.5px solid var(--fg-muted);background:var(--bg);z-index:2;pointer-events:none;}
+    .ph.tl{top:-5px;left:-5px;}.ph.tr{top:-5px;right:-5px;}
+    .ph.bl{bottom:-5px;left:-5px;}.ph.br{bottom:-5px;right:-5px;}
+    /* só o handle esquerdo central é rosa e interativo */
+    .ph.ml{left:-5px;top:50%;transform:translateY(-50%);cursor:ew-resize;pointer-events:auto;border-color:var(--accent);}
+    .ph.mr{right:-5px;top:50%;transform:translateY(-50%);}
+
+    /* BIO */
+    .bio{flex:1 1 320px;min-width:0;}
+    .bio h2{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,34px);line-height:1.2;color:var(--fg);margin-bottom:20px;}
+    .bio p{font-size:18px;font-weight:400;line-height:1.6;color:var(--body-text);margin-bottom:14px;}
+    .bio-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;}
+    .bio-link{font-size:14px;color:var(--fg-muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);transition:opacity 0.2s,color 0.2s;}
+    .bio-link:hover{opacity:0.7;color:var(--fg);}
+
+    /* DIVIDER */
+    .divider{height:1px;background:var(--border);margin:0 0 48px;transition:background 0.3s;}
+
+    /* SECTION LABEL */
+    .section-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-muted);display:block;margin-bottom:20px;}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:24px;margin-bottom:0;}
+    .timeline::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--border);transition:background 0.3s;}
+    .tl-item{position:relative;margin-bottom:32px;}
+    .tl-item:last-child{margin-bottom:0;}
+    .tl-dot{position:absolute;left:-22px;top:6px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fg);background:var(--bg);transition:background 0.3s,border-color 0.3s;}
+    .tl-dot.filled{background:var(--fg);}
+    .tl-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;}
+    .tl-title{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:18px;color:var(--fg);}
+    .tl-period{font-size:13px;color:var(--fg-muted);white-space:nowrap;padding-top:3px;}
+    .tl-company{font-size:14px;color:var(--fg-muted);margin-bottom:8px;}
+    .tl-desc{font-size:16px;line-height:1.6;color:var(--body-text);max-width:680px;}
+
+    /* COMPETÊNCIAS + FERRAMENTAS LADO A LADO */
+    .skills-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;}
+    .pill{font-family:'Funnel Display',sans-serif;font-size:15px;font-weight:800;padding:6px 16px;border-radius:100px;border:1.5px solid var(--fg);color:var(--fg);background:transparent;line-height:1.3;transition:border-color 0.3s,color 0.3s;}
+    .pill.dark{background:var(--fg);color:var(--bg);border-color:var(--fg);transition:background 0.3s,color 0.3s,border-color 0.3s;}
+    .tools-line{font-family:'Almarai',sans-serif;font-size:15px;color:var(--fg-muted);line-height:2;transition:color 0.3s;}
+    .tools-line span::after{content:' · ';}
+    .tools-line span:last-child::after{content:'';}
+
+    /* FORMAÇÃO CARDS */
+    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .edu-card{border:1.5px solid var(--border);border-radius:12px;padding:20px 24px;transition:border-color 0.3s;}
+    .edu-title{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:17px;color:var(--fg);margin-bottom:4px;}
+    .edu-inst{font-size:14px;color:var(--fg-muted);margin-bottom:4px;}
+    .edu-period{font-size:13px;color:var(--fg-muted);}
+
+    /* content-row: alinhamento recuado como nas páginas de projeto */
+    .content-row{display:grid;grid-template-columns:200px 1fr;gap:64px;padding:48px 0;border-top:1px solid var(--border);transition:border-color 0.3s;}
+
+    .footer-tagline{padding:40px 0 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;align-items:flex-end;transition:border-color 0.3s;}
+    .footer-link{font-family:'Almarai',sans-serif;font-weight:700;font-size:14px;color:var(--fg);text-decoration:none;white-space:nowrap;border-bottom:1.5px solid var(--fg);padding-bottom:2px;transition:opacity 0.2s;}
+    .footer-link:hover{opacity:0.5;}
+    .footer-credit{padding:16px 0 48px;font-size:12px;color:var(--fg-muted);}
+
+
+    /* CONTATO FINAL */
+    .contact{padding:48px 0 56px;text-align:center;}
+    .contact-title{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,34px);line-height:1.2;color:var(--fg);margin-bottom:20px;}
+    .contact-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:24px;}
+    @media(max-width:900px){
+      .intro-row{grid-template-columns:1fr;gap:24px;}
+      .intro-row .intro-spacer{display:none;}
+      .content-row{grid-template-columns:1fr;gap:16px;}
+      .skills-row{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      .intro-content{flex-direction:column;}
+    }
+    @media(max-width:768px){
+      .nav-inner,main{padding-left:20px;padding-right:20px;}
+      main{padding-top:24px;}
+      .intro-row{margin-bottom:28px;}
+      .content-row{padding:28px 0;}
+      .content-row + .content-row{margin-top:0;}
+      .footer-tagline{padding:28px 0 16px;}
+      .footer-tagline{flex-direction:column;gap:20px;align-items:flex-start;}
+      .edu-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="back-btn" title="Home">←</a>
+      </div>
+      <div class="nav-center">
+        <a href="index.html" class="nav-logo">letícia lopes</a>
+      </div>
+      <div class="nav-right"></div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- INTRO: foto + bio, alinhados à coluna de conteúdo -->
+    <div class="intro-row">
+      <div class="intro-spacer"></div>
+      <div class="intro-content">
+        <div class="photo-box" id="photoBox">
+          <div class="ph tl" data-dir="tl"></div><div class="ph tr" data-dir="tr"></div>
+          <div class="ph bl" data-dir="bl"></div><div class="ph br" data-dir="br"></div>
+          <div class="ph ml" data-dir="ml"></div><div class="ph mr" data-dir="mr"></div>
+          <img src="imagens/foto-leticia.jpg" alt="Letícia Lopes" onerror="this.style.background='#2a2a2a'"/>
+        </div>
+        <div class="bio">
+          <h2>Designer de identidade visual e comunicação, da estratégia à entrega.</h2>
+          <p>Atuo como designer In House na Setec, consultoria em Excelência Operacional, desenvolvendo identidades, sites, campanhas e materiais para eventos e clientes. Sou responsável pelo design do Business Excellence Summit, da identidade ao site e aos materiais, e criei um repositório de marca para manter a consistência entre canais.</p>
+          <p>Trabalho com autonomia desde o briefing até a entrega, conduzindo a construção visual com a equipe e os clientes. Uso ferramentas de IA para acelerar a produção, sem abrir mão do acabamento e da clareza da comunicação.</p>
+          <div class="bio-links">
+            <a href="https://www.linkedin.com/in/leticia-lopes-0992aa229/" class="bio-link" target="_blank">LinkedIn ↗</a>
+            <a href="https://www.behance.net/letciamariamatos" class="bio-link" target="_blank">Behance ↗</a>
+            <a href="mailto:leticia02acdm@gmail.com" class="bio-link" target="_blank">leticia02acdm@gmail.com ↗</a>
+            <a href="https://wa.link/nhfdh9" class="bio-link" target="_blank">11 95862-9378 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIÊNCIA -->
+    <div class="content-row">
+      <span class="section-label">Experiência</span>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-header"><span class="tl-title">Designer Pleno</span><span class="tl-period">2026 — Atual</span></div>
+          <p class="tl-company">Setec Consulting Group</p>
+          <p class="tl-desc">Criação de identidades, sites e landing pages. Responsável pelo BX Summit, da identidade aos materiais.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header"><span class="tl-title">Designer Júnior</span><span class="tl-period">2025 — 2026</span></div>
+          <p class="tl-company">Setec Consulting Group</p>
+          <p class="tl-desc">Materiais gráficos, digitais e de vídeo para campanhas, eventos e estandes, com landing pages e apoio às ações de marketing.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header"><span class="tl-title">Estágio em Design</span><span class="tl-period">2024 — 2025</span></div>
+          <p class="tl-company">Setec Consulting Group</p>
+          <p class="tl-desc">Redes sociais, flyers, banners e apresentações, com apoio em copywriting.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMAÇÃO -->
+    <div class="content-row">
+      <span class="section-label">Formação &amp; Certificações</span>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <p class="edu-title">Bacharelado em Design</p>
+          <p class="edu-inst">Centro Universitário Senac Santo Amaro</p>
+          <p class="edu-period">2022 — 2025</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-title">IA Digital Belt</p>
+          <p class="edu-inst">Setec Consulting Group</p>
+          <p class="edu-period">2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETÊNCIAS + FERRAMENTAS LADO A LADO -->
+    <div class="content-row">
+      <span class="section-label">Competências &amp; Ferramentas</span>
+      <div class="skills-row">
+        <div>
+          <span class="section-label">Competências</span>
+          <div class="pills">
+            <span class="pill">Branding</span>
+            <span class="pill">Design Gráfico</span>
+            <span class="pill">UI/UX</span>
+            <span class="pill">Motion Design</span>
+            <span class="pill">Ilustração</span>
+            <span class="pill">Redes Sociais</span>
+            <span class="pill">Web Design</span>
+            <span class="pill">Ferramentas de IA</span>
+          </div>
+        </div>
+        <div>
+          <span class="section-label">Ferramentas</span>
+          <div class="tools-line">
+            <span>After Effects</span><span>Firefly</span><span>Illustrator</span><span>InDesign</span><span>Photoshop</span><span>Premiere</span><span>Canva</span><span>Elementor</span><span>Excel</span><span>Figma</span><span>HeyGen</span><span>Miro</span><span>Opus Clip</span><span>RD Station (landing pages)</span><span>Claude Design</span><span>Adobe Podcasts</span><span>Trello</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="contact">
+      <h2 class="contact-title">Entre em contato</h2>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/leticia-lopes-0992aa229/" class="bio-link" target="_blank">LinkedIn ↗</a>
+        <a href="https://www.behance.net/letciamariamatos" class="bio-link" target="_blank">Behance ↗</a>
+        <a href="mailto:leticia02acdm@gmail.com" class="bio-link" target="_blank">leticia02acdm@gmail.com ↗</a>
+        <a href="https://wa.link/nhfdh9" class="bio-link" target="_blank">11 95862-9378 ↗</a>
+      </div>
+    </section>
+
+    <div class="footer-tagline">
+      <a href="index.html" class="footer-link">Ver portfólio →</a>
+    </div>
+  </main>
+
+  <script>
+  // ── EASTER EGG 1: arrastar handle esquerdo — estica APENAS a largura (altura fica presa) ──
+  (function () {
+    var box    = document.getElementById('photoBox');
+    var img    = box ? box.querySelector('img') : null;
+    var handle = box ? box.querySelector('.ph.ml') : null;
+    if (!box || !img || !handle) return;
+
+    var BASE_W = 200;  // largura original — mínimo (não encolhe)
+    var MAX_W  = 520;
+    var dragging = false;
+    var startX, startW;
+
+    handle.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      // 1. Fixa a altura ATUAL em px antes de qualquer mudança de largura.
+      //    Sem isso o browser recalcula a altura proporcional à nova largura.
+      var h = img.getBoundingClientRect().height;
+      img.style.height     = h + 'px';
+      img.style.objectFit  = 'fill';   // agora sim: preenche o espaço sem manter proporção
+
+      dragging = true;
+      startX   = e.clientX;
+      startW   = box.offsetWidth;
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      // arrastar ESQUERDA (clientX cai) → delta positivo → largura cresce
+      var delta  = startX - e.clientX;
+      var newW   = Math.min(MAX_W, Math.max(BASE_W, startW + delta));
+      var extraW = newW - BASE_W;
+
+      box.style.width      = newW + 'px';
+      box.style.flexBasis  = newW + 'px';
+      // margem negativa ancora o lado direito — o restante da página não se move
+      box.style.marginLeft = (extraW > 0 ? '-' + extraW : '0') + 'px';
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      if (e && e.pointerId != null) handle.releasePointerCapture(e.pointerId);
+    }
+    handle.addEventListener('pointerup',     endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+  })();
+  </script>
+</body>
+</html>

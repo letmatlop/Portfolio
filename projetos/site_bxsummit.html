@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>letícia lopes</title>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Funnel+Display:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root { --max-width: 1280px; --project-color: #1c1c1c; --bg: #111111; --fg: #ffffff; --fg-muted: #888888; --border: #2a2a2a; --body-text: #cccccc; }
+
+
+    body {
+      font-family: 'Almarai', sans-serif;
+      background: var(--bg); color: var(--fg);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav {
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: var(--bg); z-index: 100;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width); margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 20px 48px;
+    }
+
+    .nav-left { display: flex; align-items: center; }
+    .nav-center { display: flex; justify-content: center; }
+    .nav-right { display: flex; justify-content: flex-end; }
+
+    .back-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid var(--fg);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--fg); font-size: 16px;
+      transition: background 0.2s, color 0.2s, border-color 0.3s;
+    }
+    .back-btn:hover { background: var(--fg); color: var(--bg); }
+
+    .nav-logo {
+      font-family: 'Funnel Display', sans-serif; font-weight: 800; font-size: 16px;
+      color: var(--fg); text-decoration: none; transition: color 0.3s;
+    }
+
+    /* SOBRE MIM (ícone estilo desktop) */
+    .nav-sobre { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--fg); }
+    .sobre-icon { width: 36px; height: 36px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.2s, box-shadow 0.2s; }
+    .sobre-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-sobre:hover .sobre-icon { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+    .sobre-filename { font-family: 'Funnel Display', sans-serif; font-weight: 800; font-size: 10px; color: var(--fg-muted); letter-spacing: 0.01em; white-space: nowrap; }
+
+    .inner { max-width: var(--max-width); margin: 0 auto; padding: 0 48px; }
+
+    .project-hero {
+      background: var(--project-color);
+      overflow: hidden;
+      aspect-ratio: 16/7;
+      display: flex; align-items: center; justify-content: center;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);              /* vaza para os lados, até as bordas da tela */
+      margin-top: 0;                              /* encosta na barra de navegação */
+    }
+    .project-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .project-info {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-top: clamp(40px, 4.5vw, 64px);      /* respiro entre o hero e o título */
+    }
+
+    .project-name {
+      font-family: 'Almarai', sans-serif; font-weight: 700;
+      font-size: clamp(28.56px, 3.57vw, 57.12px); line-height: 1;
+      color: var(--fg); transition: color 0.3s;
+    }
+
+.project-category {
+      font-size: 25px; font-weight: 400; color: var(--fg-muted);
+      padding-top: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    .content-row {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 48px; padding: 48px 0;
+      border-top: 1px solid var(--border); margin-top: 48px;
+      transition: border-color 0.3s;
+    }
+
+    .content-label {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--fg-muted); padding-top: 6px;
+    }
+
+    .content-challenge h3 {
+      font-family: 'Almarai', sans-serif; font-weight: 700;
+      font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2;
+      color: var(--fg); transition: color 0.3s; max-width: 800px;
+    }
+
+    .content-solution p {
+      font-size: 20px; font-weight: 400; line-height: 1.5;
+      color: var(--body-text); max-width: 800px; transition: color 0.3s;
+      margin-bottom: 16px;
+    }
+
+
+    /* Variações de grid: use .image-grid-2, .image-grid-3 ou .image-grid-4 */
+    .image-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding-top: 48px; }
+    .image-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 48px; }
+
+    /* Slots de mídia: aceitam <img> (webp, jpg, png, GIF) e <video> (mp4/webm) */
+
+
+    /* Modificadores opcionais para qualquer slot */
+    .ratio-16-9 { aspect-ratio: 16/9; }
+    .ratio-1-1  { aspect-ratio: 1/1; }
+    .ratio-3-4  { aspect-ratio: 3/4; }
+    .ratio-auto { aspect-ratio: auto; }          /* altura natural da mídia */
+    .ratio-auto img, .ratio-auto video { height: auto; }
+    .contain img, .contain video { object-fit: contain; }  /* não corta a mídia */
+    .span-2 { grid-column: span 2; }             /* ocupa 2 colunas no grid */
+
+    /* Embed do Figma (protótipo interativo), responsivo em 16:9 */
+    .embed-figma { width: 100%; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #1c1c1c; margin-top: 16px; }
+    .embed-figma iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* ============ GALERIA (linhas justificadas, estilo Pinterest/Flickr) ============
+       - Cada linha ocupa a largura toda da tela; as imagens têm a mesma altura dentro da linha.
+       - Tamanhos diferentes se encaixam: cada linha tem quantas imagens couberem na altura-alvo.
+       - Sem JavaScript, as imagens aparecem empilhadas em largura total.
+       - Ajuste --gap (espaço entre imagens) e TARGET no script (altura-alvo das linhas). */
+    .gallery {
+      --gap: 6px;
+
+      width: 100vw;
+      margin-left: calc(50% - 50vw);              /* escapa do .inner e encosta nas bordas */
+    }
+
+    .gallery-row { display: flex; gap: var(--gap); margin-bottom: var(--gap); }
+
+    .gallery-item { flex: 0 0 auto; margin: 0; background: #1a1a1a; overflow: hidden; }
+    .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+    /* evita barra de rolagem horizontal causada pelo 100vw */
+    body { overflow-x: clip; }
+
+    .project-meta {
+      display: flex; gap: 64px; padding: 48px 0 0;
+      border-top: 1px solid var(--border); margin-top: 48px;
+      transition: border-color 0.3s;
+    }
+
+    .meta-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+    .meta-value { font-family: 'Almarai', sans-serif; font-weight: 700; font-size: 20px; color: var(--fg); transition: color 0.3s; }
+
+    .footer-tagline {
+      padding: 40px 0 64px; border-top: 1px solid var(--border); margin-top: 64px;
+      display: flex; justify-content: flex-end; align-items: flex-end;
+      transition: border-color 0.3s;
+    }
+    .footer-link {
+      font-family: 'Almarai', sans-serif; font-weight: 700; font-size: 14px;
+      color: var(--fg); text-decoration: none;
+      border-bottom: 1.5px solid var(--fg); padding-bottom: 2px;
+      white-space: nowrap; transition: opacity 0.2s, color 0.3s, border-color 0.3s;
+    }
+    .footer-link:hover { opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      .nav-inner, .inner { padding-left: 20px; padding-right: 20px; }
+      .content-row { grid-template-columns: 1fr; gap: 16px; }
+      .gallery { --gap: 4px; }
+      .gallery { --gap: 4px; }
+      .project-meta { flex-wrap: wrap; gap: 32px; }
+      .footer-tagline { flex-direction: column; gap: 20px; align-items: flex-start; }
+    }
+      /* ===== AJUSTES MOBILE (até 768px) ===== */
+    @media (max-width:768px){
+      .nav-sobre .sobre-icon{width:28px;height:28px;}
+      .project-name{font-size:25px;}
+      .project-hero{aspect-ratio:auto;}
+      .project-hero img{height:auto;object-fit:initial;}
+      .project-info{flex-direction:column;align-items:flex-start;gap:10px;padding-top:28px;}
+      .project-category{font-size:16.5px;padding-top:0;}
+      .content-row{margin-top:28px;padding:28px 0;}
+      .content-row + .content-row{margin-top:0;}
+      .content-label{font-size:16.5px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="back-btn" title="Home">←</a>
+      </div>
+      <div class="nav-center">
+        <a href="../index.html" class="nav-logo">letícia lopes</a>
+      </div>
+      <div class="nav-right">
+        <a href="../sobre.html" class="nav-sobre">
+          <div class="sobre-icon"><img src="../imagens/foto-leticia.jpg" alt="Sobre mim"/></div>
+          <span class="sobre-filename">sobre-mim.jpeg</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="inner">
+
+    <div class="project-hero">
+      <img src="../imagens/site_bxsummit-hero.png" alt="BX Summit" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="project-info">
+      <h1 class="project-name">Site BX Summit 2027</h1>
+      <p class="project-category">Site</p>
+    </div>
+
+    <div class="content-row">
+      <span class="content-label">O Desafio</span>
+      <div class="content-challenge">
+        <h3>Transmitir valor antes da compra, já que o visitante costuma ter visto muitos eventos e precisa sentir que o dia e o investimento valem a pena.</h3>
+      </div>
+    </div>
+
+    <div class="content-row">
+      <span class="content-label">A Solução</span>
+      <div class="content-solution">
+        <p>A estrutura responde às perguntas na ordem em que elas surgem: o que é o evento, quem já esteve lá, o que o participante vai levar e como garantir o lugar. O vídeo de abertura apresenta a atmosfera logo na primeira dobra, seguido pelos números das edições anteriores, pelo recap em vídeo e pelos palestrantes que já passaram pelo palco. A prova social vem antes dos ingressos, com depoimentos de participantes de empresas como Eurofarma, Renault, Claro e Leroy. Os ingressos incluem opções para equipes, como meia mesa e mesa inteira. Um FAQ responde a dúvidas práticas, como nota fiscal e reembolso, e a chamada "Garantir meu lugar" acompanha o visitante em toda a página. Entre uma edição e outra, a comunidade #BXHUB e o app oficial mantêm o relacionamento com o público.</p>
+        <p>O site foi construído em WordPress, com Claude Code. Na edição de 2026, o evento reuniu mais de 250 participantes de mais de 80 empresas, com 90% de NPS, e possíveis patrocinadores já entraram em contato pela aba "Patrocine".</p>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-01.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-03.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-04.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-05.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-06.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-07.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+        <figure class="gallery-item grid-img"><img src="../imagens/site_bxsummit-08.png" alt="" loading="lazy" onerror="this.parentNode.remove()" /></figure>
+    </div>
+
+    <!-- MOCKUP INTERATIVO (Figma embed) -->
+    <div class="embed-figma">
+      <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" src="https://embed.figma.com/proto/wK9kgnRefOPscRF5zDHfaw/Untitled?node-id=19-4&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=19%3A4&amp;embed-host=share" title="Mockup do site BX Summit" loading="lazy" allowfullscreen sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+
+    <div class="project-meta">
+      <div>
+        <p class="meta-label">Cliente</p>
+        <p class="meta-value">Setec Consulting Group</p>
+      </div>
+      <div>
+        <p class="meta-label">Ano</p>
+        <p class="meta-value">2026</p>
+      </div>
+      <div>
+        <p class="meta-label">Entregas</p>
+        <p class="meta-value">Site</p>
+      </div>
+      <div>
+        <p class="meta-label">Ferramentas</p>
+        <p class="meta-value">Figma, Elementor, Wordpress, Claude Code</p>
+      </div>
+    </div>
+
+    <div class="footer-tagline">
+      <a href="https://bxsummit.com.br/" class="footer-link" target="_blank" rel="noopener" style="margin-right:auto">Ver o site ao vivo ↗</a>
+      <a href="../index.html" class="footer-link">Ver todo o portfólio →</a>
+    </div>
+
+  </div>
+
+  <script>
+  (function () {
+    var gallery = document.querySelector('.gallery');
+    if (!gallery) return;
+    var ITEMS = Array.prototype.slice.call(gallery.querySelectorAll('.gallery-item'));
+
+    function R(it) {
+      var im = it.querySelector('img');
+      var d = parseFloat(it.getAttribute('data-ratio'));
+      if (d) return d;
+      return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1;
+    }
+    function alive(it) {
+      var im = it.querySelector('img');
+      return !(im && im.complete && !im.naturalWidth);
+    }
+    // divide em k linhas minimizando a diferença entre elas (programação dinâmica)
+    function partition(r, k) {
+      var n = r.length, pre = [0], j, i, p;
+      for (i = 0; i < n; i++) pre.push(pre[i] + r[i]);
+      var per = pre[n] / k;
+      var dp = [], from = [];
+      for (j = 0; j <= k; j++) { dp.push(new Array(n + 1).fill(Infinity)); from.push(new Array(n + 1).fill(0)); }
+      dp[0][0] = 0;
+      for (j = 1; j <= k; j++) {
+        for (i = j; i <= n; i++) {
+          for (p = j - 1; p < i; p++) {
+            var d = pre[i] - pre[p] - per, c = dp[j - 1][p] + d * d;
+            if (c < dp[j][i]) { dp[j][i] = c; from[j][i] = p; }
+          }
+        }
+      }
+      var groups = [];
+      for (j = k, i = n; j >= 1; j--) {
+        p = from[j][i];
+        var g = [];
+        for (var q = p; q < i; q++) g.push(q);
+        groups.unshift(g);
+        i = p;
+      }
+      return groups;
+    }
+
+    function layout() {
+      var live = ITEMS.filter(alive);
+      if (!live.length) return;
+      var W = gallery.clientWidth;
+      var gap = parseFloat(getComputedStyle(gallery).getPropertyValue('--gap')) || 6;
+      var ratios = live.map(R);
+      var rows;
+      if (W < 768) {
+        rows = [];
+        for (var i = 0; i < live.length; i += 2) {
+          var pair = [i]; if (i + 1 < live.length) pair.push(i + 1); rows.push(pair);
+        }
+      } else {
+        var total = ratios.reduce(function (a, b) { return a + b; }, 0);
+        var k = Math.min(live.length, Math.max(1, Math.round((total * 360) / W)));
+        rows = partition(ratios, k);
+      }
+      gallery.replaceChildren();
+      rows.forEach(function (idx) {
+        var sum = idx.reduce(function (a, i) { return a + ratios[i]; }, 0);
+        var h = (W - (idx.length - 1) * gap) / sum;
+        var row = document.createElement('div');
+        row.className = 'gallery-row';
+        row.style.height = h + 'px';
+        idx.forEach(function (i) {
+          live[i].style.width = (ratios[i] * h) + 'px';
+          live[i].style.height = h + 'px';
+          row.appendChild(live[i]);
+        });
+        gallery.appendChild(row);
+      });
+    }
+
+    var timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(layout, 120); });
+    gallery.querySelectorAll('img').forEach(function (img) { img.addEventListener('load', layout); });
+    layout();
+  })();
+  </script>
+  <script src="lightbox.js"></script>
+</body>
+</html>
